@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기말 프로젝트 기획서 : 무비로그</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px;
+  background: #f4f6fa;
+  color: #222;
+  font-family: "Malgun Gothic", sans-serif;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+header {
+  border-bottom: 3px solid #1f3a68;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+}
+h1 { color: #1f3a68; margin: 0; }
+h2 { color: #1f3a68; font-size: 20px; margin-top: 0; }
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+section {
+  background: white;
+  border: 1px solid #d4dbe6;
+  border-radius: 10px;
+  padding: 18px;
+  min-width: 0;
+}
+.wide { grid-column: 1 / -1; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  border: 1px solid #c9d2e0;
+  padding: 10px;
+  text-align: left;
+}
+th { background: #e8eef7; }
+.tbl { overflow-x: auto; }
+figure { margin: 10px 0; }
+figure img { width: 100%; height: auto; }
+figcaption { color: #555; font-size: 14px; }
+.sk { display: flex; gap: 12px; }
+.sk figure { flex: 1; min-width: 0; }
+@media (max-width: 760px) {
+  body { padding: 12px; }
+  .grid { grid-template-columns: 1fr; }
+  .sk { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>기말 프로젝트 기획서</h1>
+  <p>무비로그(MovieLog)</p>
+  <p>https://mydave0321-maker.github.io/web-final/plan/</p>
+</header>
+
+<div class="grid">
+
+<section>
+  <h2>1. 이름, GitHub 아이디, 사이트 이름</h2>
+  <ul>
+    <li>이름 : 김민재</li>
+    <li>GitHub 아이디 : mydave0321-maker</li>
+    <li>사이트 이름 : 무비로그(MovieLog)</li>
+  </ul>
+</section>
+
+<section>
+  <h2>2. 누구를 위한 사이트와 영화 사이트 계획</h2>
+  <p>영화를 좋아하고 관람할 영화를 쉽게 찾고 싶은 사람들을 위한 사이트이다.</p>
+  <ul>
+    <li>보드 : 현재 상영작, 영화 검색, 평점, 정렬, 찜 기능</li>
+    <li>박스오피스 : 일별 영화 순위, 관객 수, 포스터</li>
+    <li>상세 : 원제, 개봉일, 장르, 상영시간, 제작비, 줄거리</li>
+  </ul>
+</section>
+
+<section class="wide">
+  <h2>3. 플러스원 페이지 : 영화 원작 도서 찾기</h2>
+  <p>영화 제목을 검색하여 관련 도서의 제목, 저자, 출판사 및 표지 정보를 확인하는 페이지이다.</p>
+  <div class="tbl">
+    <table>
+      <thead>
+        <tr>
+          <th>API</th>
+          <th>제공기관</th>
+          <th>대표 요청 주소</th>
+          <th>키 이름</th>
+          <th>키 발급 상태</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Google Books API</td>
+          <td>Google</td>
+          <td>https://www.googleapis.com/books/v1/volumes?q=harry+potter&amp;key=KEY</td>
+          <td>BOOKS_KEY</td>
+          <td>발급 완료</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>4. 주소창 호출 결과</h2>
+  <p>Google Books API를 활성화하고 API 키를 발급받았다.</p>
+  <p>현재 호출 테스트에서 일일 할당량이 0으로 설정되어 429 오류가 발생하였다. 할당량 설정을 확인한 후 재호출할 예정이다.</p>
+  <figure>
+    <img src="call.png" alt="API 호출 테스트 결과">
+    <figcaption>Google Books API 호출 테스트 및 할당량 오류 확인</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>5. 화면 스케치</h2>
+  <div class="sk">
+    <figure>
+      <img src="sketch-board.jpg" alt="영화 보드 화면 스케치">
+      <figcaption>보드 : 영화 포스터와 평점, 검색 및 정렬 기능을 배치한다.</figcaption>
+    </figure>
+    <figure>
+      <img src="sketch-plusone.jpg" alt="플러스원 화면 스케치">
+      <figcaption>플러스원 : 검색창과 도서 정보 카드를 배치한다.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>6. 퍼뜨릴 계획과 받고 싶은 페이지</h2>
+  <ul>
+    <li>누구에게 : 영화를 좋아하는 친구와 수강생</li>
+    <li>왜 쓸모 : 영화와 관련된 도서를 함께 찾아볼 수 있다.</li>
+    <li>받고 싶은 페이지 : 영화관 주변 맛집 추천 페이지</li>
+  </ul>
+</section>
+
+<section>
+  <h2>7. 13~15주차 일정과 위험, 대안</h2>
+  <ul>
+    <li>13주차 : 필수 기능 점검 및 플러스원 API 연동</li>
+    <li>14주차 : 플러스원 페이지 완성 및 동료 페이지 공유</li>
+    <li>15주차 : 오류 수정, 모바일 최적화 및 최종 발표</li>
+    <li>위험 1 : API 호출 한도 문제 → 할당량 설정 확인 및 대체 API 검토</li>
+    <li>위험 2 : 이미지나 검색 결과 누락 → 대체 이미지 및 안내 문구 표시</li>
+  </ul>
+</section>
+
+</div>
+</body>
+</html>
