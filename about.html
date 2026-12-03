@@ -1,55 +1,97 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>고지</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>고지 - 무비로그</title>
   <link rel="stylesheet" href="common.css">
+  <style>
+    main {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .notice-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .notice-card h2 {
+      margin-top: 0;
+    }
+  </style>
 </head>
 <body>
-  <!-- 공용 헤더: common.js가 채웁니다 -->
-  <header id="site-header"></header>
+
+  <header style="padding:20px; border-bottom:1px solid #ddd;">
+    <nav style="display:flex; flex-wrap:wrap; gap:20px;">
+      <a href="index.html">🎬 무비로그</a>
+      <a href="index.html">보드</a>
+      <a href="boxoffice.html">박스오피스</a>
+      <a href="pages/mydave0321-maker/index.html">내 플러스원</a>
+      <a href="pages.html">동료 페이지</a>
+      <a href="about.html">고지</a>
+    </nav>
+  </header>
 
   <main>
     <h1>고지</h1>
-    <!-- TODO 고지: 네 항목을 채웁니다. 제목은 그대로 두고 각 제목 아래에 <p>나 <ul>로 씁니다 -->
 
-    <section>
+    <section class="notice-card">
       <h2>출처와 라이선스</h2>
-      <!-- 쓸 것: TMDB 고지 문구(#1 푸터의 문구)와 TMDB 주소(https://www.themoviedb.org),
-           KOBIS(영화진흥위원회 영화관입장권 통합전산망)의 이름과 주소,
-           내 플러스원 API와 PR로 받은 동료 페이지 API의 이름, 제공기관, 이용 조건(라이선스),
-           포스터나 표지, 사진을 어느 API의 이미지 주소로 불러오는지 -->
+      <p>본 사이트는 대학 수업 과제를 목적으로 제작되었습니다.</p>
+      <ul>
+        <li>영화 정보 및 포스터:
+          <a href="https://www.themoviedb.org/">TMDB</a>
+        </li>
+        <li>박스오피스 순위:
+          <a href="https://www.kobis.or.kr/">KOBIS 영화관입장권통합전산망</a>
+        </li>
+        <li>도서 정보 및 표지:
+          <a href="https://books.google.com/">Google Books API</a>
+        </li>
+      </ul>
+      <p>각 데이터와 이미지의 권리는 해당 권리자에게 있습니다.</p>
+      <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
     </section>
 
-    <section>
+    <section class="notice-card">
       <h2>키 관리 방법</h2>
-      <!-- 쓸 것(세 가지):
-           1. 키는 keys.js에 적어 저장소에 함께 올립니다(공개). 브라우저가 부르는 키는 어떻게 해도
-              배포 사이트에서 보이기 때문입니다. 플러스원 페이지의 키는 그 폴더의 keys.js에 있습니다.
-           2. 그래서 무료 교육용 키만 씁니다(결제 정보가 연결된 키, 비밀번호, 토큰은 넣지 않음. 학기가 끝나면 재발급 권장).
-           3. 실서비스라면 키를 브라우저에 보내지 않고 서버(백엔드, 서버리스 함수)가 쥐고 대신 호출합니다. -->
+      <p>API 키는 별도의 설정 파일을 통해 관리합니다.</p>
+      <p>브라우저에서 사용하는 API 키는 외부에 노출될 수 있으므로 가능한 경우 API 및 웹사이트 사용 제한을 설정해야 합니다.</p>
     </section>
 
-    <section>
+    <section class="notice-card">
       <h2>입력값의 행방</h2>
-      <!-- 쓸 것: 사용자가 입력한 값이 어디로 가는지. 문장 예: 검색어는 TMDB 요청 주소에 담겨 TMDB로 가고 이 사이트에는 저장되지 않음.
-           박스오피스는 어제 날짜만 KOBIS로 보냄. 플러스원과 동료 페이지에 입력하는 값(예: 지역, 음식 이름)이 어느 API로 가는지도 적습니다 -->
+      <p>영화 검색어는 TMDB API에, 도서 검색어는 Google Books API에 전송되어 검색 결과를 가져오는 데 사용됩니다.</p>
+      <p>외부 API의 데이터 처리는 각 서비스의 개인정보 처리방침을 따릅니다.</p>
     </section>
 
-    <section>
+    <section class="notice-card">
       <h2>저장값 지우는 법</h2>
-      <!-- 쓸 것: 이 사이트가 브라우저에 저장하는 값과 지우는 법. 문장 예: 찜은 이 브라우저의 localStorage(final-liked)에만 있고 찜 모두 지우기로 지움.
-           동료 페이지가 저장하는 값이 있으면 그 페이지의 README를 보고 함께 적습니다 -->
+      <p>즐겨찾기 정보는 브라우저의 로컬 저장소에 저장됩니다.</p>
+      <p>브라우저 설정에서 해당 사이트의 데이터를 삭제하면 저장된 정보를 지울 수 있습니다.</p>
+      <p>개발자 도구(F12)의 Application 탭에서 Local Storage를 선택하여 삭제할 수도 있습니다.</p>
     </section>
+
+    <section class="notice-card">
+      <h2>AI 활용 고지</h2>
+      <p>본 프로젝트는 ChatGPT를 활용하여 코드 작성, 디자인 구성 및 오류 해결에 도움을 받았습니다.</p>
+    </section>
+
+    <a href="index.html">메인 페이지로 돌아가기</a>
   </main>
 
-  <!-- 공용 푸터: common.js가 채웁니다 -->
-  <footer id="site-footer"></footer>
+  <footer style="padding:20px; border-top:1px solid #ddd;">
+    <p>MovieLog | 무비로그</p>
+    <p>대학 웹 개발 수업 프로젝트</p>
+  </footer>
 
-  <script src="config.js"></script>
-  <script src="keys.js"></script>
-  <script src="sample.js"></script>
-  <script src="common.js"></script>
 </body>
 </html>
